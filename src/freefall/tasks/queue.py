@@ -78,9 +78,12 @@ CJK_DEPENDENCY = re.compile(
 )
 # A numbered line can introduce the next lines as content, even without
 # a colon. Keep the whole request when an instruction needs that context.
+CJK_COUNT = r"[0-9０-９一二三四五六七八九十两兩]{1,2}\s*"
 CJK_REFERENCE = re.compile(
     r"下列|如下|下記|上記|原样|原樣|上一[行条條项項]|前の行"
-    r"|(?:下面|[后後]面|以下|次の|下の)(?:的|の)?\s*(?:[0-9０-９一二三四五六七八九十两兩]{1,2}\s*)?"
+    # Require a count for 点/點 (points) so a price limit followed by 点赞 (likes) still splits.
+    rf"|(?:下面|[后後]面|以下)的?\s*{CJK_COUNT}[点點]"
+    rf"|(?:下面|[后後]面|以下|次の|下の)(?:的|の)?\s*(?:{CJK_COUNT})?"
     r"(?:[行句条條项項段文]|内容|內容|テキスト|リスト|$)"
 )
 
